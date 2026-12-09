@@ -83,143 +83,244 @@
       margin: 0.5rem 0;
     }
 
+    /* ---------- Bokhylla-list ---------- */
+    .shelf {
+      height: 26px;
+      background: repeating-linear-gradient(90deg,
+        #8b4513 0 6px, #c0392b 6px 10px, #2e8b57 10px 15px,
+        #f1c40f 15px 19px, #6a5acd 19px 24px, #8b4513 24px 26px);
+      border-bottom: 6px solid #5a2d0c;
+    }
 
+    /* ---------- Läsbarometer (pausad) ---------- */
+    .meter-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0;
+    }
+    .meter-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px dotted #ccc;
+    }
+    .meter { white-space: nowrap; }
+    .meter i {
+      display: inline-block;
+      width: 16px;
+      height: 10px;
+      margin-right: 3px;
+      background: #ddd;
+    }
+    .meter.lvl-1 i:nth-child(-n+1) { background: #2e8b57; }
+    .meter.lvl-2 i:nth-child(-n+2) { background: #e6a700; }
+    .meter.lvl-3 i:nth-child(-n+3) { background: #c0392b; }
 
+    /* ---------- Pixelgran i hörnet ---------- */
+    .pixel-tree {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      width: 64px;
+      height: 80px;
+      image-rendering: pixelated;
+    }
+
+    /* ---------- Sidfot ---------- */
+    .xmas-footer {
+      background: #008000;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      font-size: 0.9rem;
+      border-top: 6px ridge #ffd700;
+    }
+    .visitors {
+      font-family: "Courier New", monospace;
+      color: #00ff00;
+      background: #000;
+      padding: 2px 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="xmas-header">
+    <div class="snow" aria-hidden="true">
+      <span class="flake" style="left:5%;  animation-duration:9s;  animation-delay:0s;   font-size:14px">❄</span>
+      <span class="flake" style="left:15%; animation-duration:12s; animation-delay:-3s;  font-size:10px">❅</span>
+      <span class="flake" style="left:25%; animation-duration:8s;  animation-delay:-5s;  font-size:16px">❆</span>
+      <span class="flake" style="left:35%; animation-duration:11s; animation-delay:-1s;  font-size:12px">❄</span>
+      <span class="flake" style="left:45%; animation-duration:10s; animation-delay:-7s;  font-size:9px">❅</span>
+      <span class="flake" style="left:55%; animation-duration:13s; animation-delay:-2s;  font-size:15px">❆</span>
+      <span class="flake" style="left:65%; animation-duration:9s;  animation-delay:-4s;  font-size:11px">❄</span>
+      <span class="flake" style="left:75%; animation-duration:12s; animation-delay:-6s;  font-size:13px">❅</span>
+      <span class="flake" style="left:85%; animation-duration:8s;  animation-delay:-8s;  font-size:10px">❆</span>
+      <span class="flake" style="left:95%; animation-duration:11s; animation-delay:-2.5s; font-size:14px">❄</span>
+    </div>
+    <div class="rainbow"></div>
+    <h1>★ Kuratorns bokurval 2026 ★</h1>
+    <p><span class="blink">*** 🤶🤶🤶 ***</span> God jul och gott läsår! <span class="blink">*** 🤶🤶🤶 ***</span></p>
+    <div class="rainbow"></div>
+  </header>
+  <div class="shelf" aria-hidden="true"></div>
 
   <main>
-
     <p>
-
-      Här är ett urval på mina bästa läsupplevelser från 2026. Diskuterar gärna dessa, hör era bästa lästips, och delar med mig mera boktips! Ni får gärna rycka mig i ärmen om ni ser mig, eller skicka ett meddelande på Telegram, @TFkurator
-
+      Här är ett urval av mina bästa läsupplevelser från 2026. Jag diskuterar gärna
+      dessa, hör era bästa lästips, och delar med mig av fler boktips! Ni får gärna
+      rycka mig i ärmen fysiskt, eller digitalt på Telegram, @TFkurator.
     </p>
-
-
 
     <h2>Kuratorns urval bland böcker lästa 2026</h2>
 
-
-
     <div class="book">
-
       <div class="book-title">De levande (Elolliset)</div>
-
       <div class="book-author">Iida Turpeinen</div>
-
-      <p class="verdict">Vacker, tankeväckande roman om vetenskaplig nyfikenhet och människans påverkan på naturen.</p>
-
+      <p class="verdict">
+        Vacker och tankeväckande roman om vetenskaplig nyfikenhet och människans påverkan på naturen.
+        Den lämnar dig med funderingar långt efter sista sidan.
+      </p>
     </div>
 
-
-
     <div class="book">
-
       <div class="book-title"><em>The Wager</em></div>
-
       <div class="book-author">David Grann</div>
-
-      <p class="verdict">Skeppsbrott, myteri och två konkurrerande versioner av sanningen. Historia berättad som en thriller.</p>
-
+      <p class="verdict">
+        Skeppsbrott, myteri och två konkurrerande versioner av sanningen, berättat som en thriller.
+        Perfekt om du gillar Age of Sail.
+      </p>
     </div>
 
-
-
     <div class="book">
-
       <div class="book-title">Styr din plog över de dödas ben</div>
-
       <div class="book-author">Olga Tokarczuk</div>
-
-      <p class="verdict">Mörk och egensinnig roman om djur och rättvisa.</p>
-
+      <p class="verdict">
+        Mörk och egensinnig roman om djur och rättvisa. Den är inte lättsam, men den stannar kvar.
+      </p>
     </div>
 
-
-
     <div class="book">
-
       <div class="book-title"><em>Fool's Fate</em> (#3 i <em>Tawny Man</em>-trilogin)</div>
-
       <div class="book-author">Robin Hobb</div>
-
-      <p class="verdict">Karaktärsdriven fantasy om lojalitet, makt och vänskap. Börja dock i början med <em>Assassin's Apprentice</em>.</p>
-
+      <p class="verdict">
+        Karaktärsdriven fantasy om lojalitet, makt och vänskap. Börja med <em>Assassin's Apprentice</em>,
+        annars missar du mycket av det som gör slutet värt besväret.
+      </p>
     </div>
-
-
 
     <div class="book">
-
       <div class="book-title"><em>The Demon of Unrest</em></div>
-
       <div class="book-author">Erik Larson</div>
-
-      <p class="verdict">Medryckande bok om upptakten till det amerikanska inbördeskriget. Inte det lättsinnigaste stoffet, dock.</p>
-
+      <p class="verdict">
+        Medryckande berättelse om upptakten till det amerikanska inbördeskriget, skriven nästan som en roman.
+        Kanske inte lättaste stoffet, dock. Boken går rakt in i slaveriets mörkaste sidor.
+      </p>
     </div>
-
-
 
     <h2>Hedersomnämnanden</h2>
 
-
-
     <div class="book">
-
       <div class="book-title"><em>Talven soturit</em></div>
-
       <div class="book-author">Olivier Norek</div>
-
       <p class="verdict">
-
-        Bok om Simo Häyhä, skriven av en fransman och sedan
-
-        översatt till finska, inklusive regionala dialekter. Finns inte på svenska,
-
-        men värd att läsa för det annorlunda perspektivet på något så finskt som Vinterkriget.
-
+        Om Vinterkriget och Simo Häyhä, skriven av en fransman och översatt till finska, även regionala dialekter.
+        Finns inte på svenska, men värd att läsa för det annorlunda perspektivet.
       </p>
-
     </div>
 
-
+    <div class="book">
+      <div class="book-title"><em>Arcana Imperii</em></div>
+      <div class="book-author">Miles Cameron</div>
+      <p class="verdict">
+        Lättsam space opera med hög underhållningsfaktor och låg allvarsfaktor. Serien består av
+        <em>Artifact Space</em>, <em>Deep Black</em> och <em>Whalesong</em>, och den fjärde delen är ännu inte utkommen.
+        Perfekt när hjärnan behöver vila och rymdskeppen får ta över.
+      </p>
+    </div>
 
     <h2>Evig läsrekommendation</h2>
 
-
-
     <div class="book">
-
       <div class="book-title">TF:s 150-årshistorik: <em>"Livet är härligt!"</em></div>
-
       <p class="verdict">
-
-        Upptäck människorna, idéerna och händelserna som har format TF genom 150 år - och hur TF format universitetet och det finländska samhället!
-
+        Lär känna idéerna, drivkrafterna och människorna genom TF:s första 150 år.
+        Jag satt i arbetsgruppen som tog fram den i fyra år, så jag är partisk, men boken är mer än en jubileumsbok.
       </p>
-
     </div>
 
+    <!--
+    <h2>Läsbarometer</h2>
+    <p class="muted">Hur mycket varje bok krävde av mig. Grönt = lågt, gult = medel, rött = högt.</p>
+
+    <ul class="meter-list">
+      <li>
+        <span>De levande <span class="muted">(läst på finska)</span></span>
+        <span class="meter lvl-2"><i></i><i></i><i></i></span>
+      </li>
+      <li>
+        <span><em>The Wager</em></span>
+        <span class="meter lvl-1"><i></i><i></i><i></i></span>
+      </li>
+      <li>
+        <span>Styr din plog över de dödas ben</span>
+        <span class="meter lvl-3"><i></i><i></i><i></i></span>
+      </li>
+      <li>
+        <span>Livet är härligt! <span class="muted">(jag satt i arbetsgruppen i 4 år)</span></span>
+        <span class="meter lvl-3"><i></i><i></i><i></i></span>
+      </li>
+      <li>
+        <span><em>The Demon of Unrest</em> <span class="muted">(medryckande, men tungt innehåll)</span></span>
+        <span class="meter lvl-2"><i></i><i></i><i></i></span>
+      </li>
+      <li>
+        <span><em>Talven soturit</em></span>
+        <span class="meter lvl-1"><i></i><i></i><i></i></span>
+      </li>
+    </ul>
+    -->
   </main>
 
-
+  <svg class="pixel-tree" viewBox="0 0 16 20" shape-rendering="crispEdges" aria-hidden="true">
+    <!-- Stjärna -->
+    <rect x="7" y="0" width="2" height="1" fill="#ffd700"/>
+    <!-- Granen -->
+    <rect x="7" y="1" width="2" height="1" fill="#0b6b2b"/>
+    <rect x="6" y="2" width="4" height="1" fill="#0b6b2b"/>
+    <rect x="6" y="3" width="4" height="1" fill="#0b6b2b"/>
+    <rect x="5" y="4" width="6" height="1" fill="#0b6b2b"/>
+    <rect x="5" y="5" width="6" height="1" fill="#0b6b2b"/>
+    <rect x="4" y="6" width="8" height="1" fill="#0b6b2b"/>
+    <rect x="4" y="7" width="8" height="1" fill="#0b6b2b"/>
+    <rect x="3" y="8" width="10" height="1" fill="#0b6b2b"/>
+    <rect x="3" y="9" width="10" height="1" fill="#0b6b2b"/>
+    <rect x="2" y="10" width="12" height="1" fill="#0b6b2b"/>
+    <rect x="2" y="11" width="12" height="1" fill="#0b6b2b"/>
+    <rect x="1" y="12" width="14" height="1" fill="#0b6b2b"/>
+    <rect x="1" y="13" width="14" height="1" fill="#0b6b2b"/>
+    <!-- Prydnader -->
+    <rect x="5" y="6" width="1" height="1" fill="#ff0000"/>
+    <rect x="10" y="8" width="1" height="1" fill="#ff0000"/>
+    <rect x="7" y="10" width="1" height="1" fill="#ffff00"/>
+    <rect x="3" y="12" width="1" height="1" fill="#ff0000"/>
+    <rect x="12" y="12" width="1" height="1" fill="#ffff00"/>
+    <!-- Stam -->
+    <rect x="7" y="14" width="2" height="2" fill="#5a2d0c"/>
+    <!-- Jord -->
+    <rect x="0" y="16" width="16" height="1" fill="#ffffff"/>
+  </svg>
 
   <footer class="xmas-footer">
-
     <div class="rainbow"></div>
-
     <p>God jul från Patu! Glad läsning under 2027!</p>
-
     <p>Du är besökare nummer <span class="visitors">000042</span></p>
-
     <p>Bäst i Netscape Navigator 4.0 i 800x600 ✨</p>
-
     <div class="rainbow"></div>
-
   </footer>
 
-
-
 </body>
-
 </html>
