@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Kartan stämmer inte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #1d2a3a;
+      background-image:
+        radial-gradient(#ffffff 1px, transparent 1px);
+      background-size: 50px 50px;
+      color: #3b2410;
+      font-family: "IM Fell English", Georgia, serif;
+      font-size: 20px;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .parchment {
+      position: relative;
+      background: #e8d4a2;
+      background-image: radial-gradient(rgba(139, 90, 43, 0.15) 2px, transparent 2px);
+      background-size: 22px 22px;
+      border: 6px solid #8b5a2b;
+      box-shadow: inset 0 0 0 4px #e8d4a2, inset 0 0 0 6px #8b5a2b, 6px 6px 0 #0d141d;
+      max-width: 600px;
+      width: 100%;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .star {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #ffd23f;
+      animation: twinkle 2s steps(2) infinite;
+    }
+    @keyframes twinkle {
+      50% { opacity: 0.2; }
+    }
+    .map {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      margin: 0 auto 1.5rem;
+      display: block;
+    }
+    .code {
+      font-family: "Press Start 2P", monospace;
+      font-size: 22px;
+      color: #8b1e1e;
+      margin: 0 0 1rem;
+    }
+    h1 {
+      font-family: "Press Start 2P", monospace;
+      font-size: 14px;
+      font-weight: normal;
+      line-height: 1.6;
+      margin: 0 0 1.25rem;
+      color: #8b1e1e;
+    }
+    .text {
+      font-size: 22px;
+      margin: 0 0 1.75rem;
+    }
+    .dig {
+      display: inline-block;
+      background: #8b5a2b;
+      color: #ffd23f;
+      border: 4px solid #3b2410;
+      padding: 0.7rem 1.2rem;
+      text-decoration: none;
+      font-family: "Press Start 2P", monospace;
+      font-size: 11px;
+      box-shadow: 4px 4px 0 #3b2410;
+      transition: transform 0.1s;
+    }
+    .dig:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #3b2410;
+    }
+    .dig:focus-visible {
+      outline: 3px dashed #8b1e1e;
+      outline-offset: 4px;
+    }
+    .small {
+      margin-top: 2rem;
+      font-style: italic;
+      font-size: 16px;
+      color: #6b4a22;
+    }
+    .small a { color: #6b4a22; }
+  </style>
+</head>
+<body>
+  <main class="parchment">
+    <span class="star" style="top:12px; left:14px;"></span>
+    <span class="star" style="top:20px; right:22px; animation-delay:-1s;"></span>
+    <span class="star" style="bottom:18px; left:24px; animation-delay:-0.5s;"></span>
+    <span class="star" style="bottom:26px; right:16px; animation-delay:-1.5s;"></span>
+
+    <p class="code">404</p>
+
+    <svg class="map" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true">
+      <!-- Kartans kanter -->
+      <rect x="0" y="0" width="16" height="12" fill="#d4b77a"/>
+      <rect x="0" y="0" width="16" height="1" fill="#8b5a2b"/>
+      <rect x="0" y="11" width="16" height="1" fill="#8b5a2b"/>
+      <rect x="0" y="0" width="1" height="12" fill="#8b5a2b"/>
+      <rect x="15" y="0" width="1" height="12" fill="#8b5a2b"/>
+      <!-- Vattendrag -->
+      <rect x="2" y="8" width="3" height="1" fill="#5b8fb9"/>
+      <rect x="4" y="9" width="2" height="1" fill="#5b8fb9"/>
+      <rect x="10" y="2" width="1" height="2" fill="#5b8fb9"/>
+      <!-- Streckad väg -->
+      <rect x="2" y="4" width="1" height="1" fill="#8b5a2b"/>
+      <rect x="4" y="5" width="1" height="1" fill="#8b5a2b"/>
+      <rect x="6" y="5" width="1" height="1" fill="#8b5a2b"/>
+      <rect x="7" y="6" width="1" height="1" fill="#8b5a2b"/>
+      <rect x="9" y="6" width="1" height="1" fill="#8b5a2b"/>
+      <!-- Kryss (X) -->
+      <rect x="11" y="6" width="1" height="1" fill="#b71c1c"/>
+      <rect x="12" y="7" width="1" height="1" fill="#b71c1c"/>
+      <rect x="13" y="8" width="1" height="1" fill="#b71c1c"/>
+      <rect x="13" y="6" width="1" height="1" fill="#b71c1c"/>
+      <rect x="11" y="8" width="1" height="1" fill="#b71c1c"/>
+    </svg>
+
+    <h1>NU ÄR VI RIKTIGT BORTTAPPADE</h1>
+    <p class="text">Den här adressen finns inte. Men <em>Bokurvalet 2026</em> ligger ungefär åt det hållet ↓</p>
+
+    <a class="dig" href="/books/2026/">Gräv här &rarr;</a>
+
+    <p class="small">Eller tillbaka till <a href="/">startsidan</a>.</p>
+  </main>
+</body>
+</html>
