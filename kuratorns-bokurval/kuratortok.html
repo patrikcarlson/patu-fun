@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>KuratorTok · Kuratorns bokurval 2026</title>
+  <meta name="description"
+        content="Nio boktips, en båträknare och ett antal visuella beslut.">
+
+  <style>
+    /* =========================================
+       GRUNDSTRUKTUR
+       ========================================= */
+
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #14111c;
+      color: white;
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #ffec73;
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: .5rem;
+      left: .5rem;
+      padding: .75rem 1rem;
+      background: white;
+      color: black;
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    /* Menyn ligger ovanför flödet och följer inte med,
+       så den inte tar plats från bokkorten på mobil. */
+
+    .topbar {
+      padding: 1rem;
+      background: #14111c;
+    }
+
+    .topbar-inner {
+      width: min(100%, 720px);
+      margin: 0 auto;
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-bottom: .8rem;
+      font-weight: 700;
+    }
+
+    details {
+      border: 1px solid #8f849a;
+      border-radius: .75rem;
+      background: #25202d;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: .9rem 1rem;
+      font-weight: 800;
+    }
+
+    .book-index {
+      display: grid;
+      gap: .25rem;
+      margin: 0;
+      padding: 0 1rem 1rem 2.5rem;
+    }
+
+    .book-index a {
+      display: inline-block;
+      padding: .3rem 0;
+    }
+
+    /* Snap är ett stöd, inte ett krav.
+       proximity gör det lättare att läsa långa kort. */
+
+    html {
+      scroll-snap-type: y proximity;
+    }
+
+    .card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+
+      min-height: 100vh;
+      min-height: 100svh;
+
+      display: grid;
+      place-items: center;
+
+      padding: 4rem 1.25rem 5rem;
+      scroll-snap-align: start;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 650px);
+    }
+
+    .card h1,
+    .card h2 {
+      margin: .45rem 0;
+      font-size: clamp(2.5rem, 10vw, 5.8rem);
+      line-height: .95;
+      overflow-wrap: anywhere;
+    }
+
+    .card p {
+      line-height: 1.5;
+    }
+
+    .author {
+      margin: .5rem 0 1.5rem;
+      font-size: 1.15rem;
+      font-weight: 750;
+    }
+
+    .eyebrow,
+    .stamp {
+      display: inline-block;
+      font-weight: 900;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      font-size: .8rem;
+    }
+
+    .stamp {
+      border: 3px solid currentColor;
+      padding: .45rem .7rem;
+      transform: rotate(-3deg);
+    }
+
+    .hook {
+      font-size: clamp(1.25rem, 4vw, 1.9rem);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .real-talk {
+      margin: 1.5rem 0;
+      padding: 1rem 1.1rem;
+      border-left: 5px solid currentColor;
+      background: rgba(0, 0, 0, .35);
+      border-radius: 0 .5rem .5rem 0;
+    }
+
+    .real-talk strong {
+      display: block;
+      margin-bottom: .35rem;
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .real-talk p {
+      margin: 0;
+    }
+
+    .small-note {
+      font-size: .95rem;
+    }
+
+    .metrics {
+      margin: 1.25rem 0;
+      font-weight: 800;
+      line-height: 1.7;
+    }
+
+    .metrics span {
+      display: block;
+    }
+
+    .card-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      margin-top: 2rem;
+    }
+
+    .card-nav a,
+    .end-links a {
+      display: inline-block;
+      padding: .7rem 1rem;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, .25);
+      font-size: .9rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .card-nav a:hover,
+    .end-links a:hover {
+      background: rgba(255, 255, 255, .2);
+    }
+
+    /* Räknaren visas endast om JavaScript fungerar. */
+
+    .boat-counter {
+      position: fixed;
+      z-index: 20;
+      right: .75rem;
+      bottom: .75rem;
+
+      padding: .65rem .9rem;
+      border: 2px solid #ffe272;
+      border-radius: 999px;
+
+      background: #111827;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, .4);
+
+      font-size: .85rem;
+      font-weight: 900;
+    }
+
+    .boat-counter[hidden] {
+      display: none;
+    }
+
+    /* =========================================
+       INTRO
+       ========================================= */
+
+    .intro-card {
+      background:
+        radial-gradient(circle at 80% 20%, #a73172, transparent 40%),
+        linear-gradient(140deg, #24114b, #4e1239);
+    }
+
+    .intro-card h1 {
+      color: #ffef76;
+      text-shadow: 4px 4px 0 #d42777;
+    }
+
+    .intro-card .hook {
+      max-width: 28rem;
+    }
+
+    /* =========================================
+       1. THE WAGER
+       ========================================= */
+
+    .wager {
+      background:
+        repeating-linear-gradient(
+          175deg,
+          transparent 0 38px,
+          rgba(255, 255, 255, .05) 40px 43px
+        ),
+        linear-gradient(#07162e, #164e6a);
+    }
+
+    .wager::before {
+      content: "🚢";
+      position: absolute;
+      right: 7%;
+      top: 8%;
+      font-size: clamp(5rem, 18vw, 10rem);
+      opacity: .3;
+      animation: boat-rock 4s ease-in-out infinite;
+    }
+
+    .wager h2 {
+      color: #ffe48a;
+    }
+
+    @keyframes boat-rock {
+      0%, 100% { transform: rotate(-8deg) translateY(0); }
+      50% { transform: rotate(8deg) translateY(12px); }
+    }
+
+    /* =========================================
+       2. DE LEVANDE
+       ========================================= */
+
+    .levande {
+      background:
+        radial-gradient(ellipse at 80% 15%, #a4c7a1, transparent 32%),
+        linear-gradient(155deg, #173b38, #102b32 60%, #14202a);
+    }
+
+    .levande::before {
+      content: "🔬";
+      position: absolute;
+      right: 5%;
+      top: 10%;
+      font-size: clamp(5rem, 18vw, 10rem);
+      opacity: .25;
+      transform: rotate(18deg);
+    }
+
+    .levande h2 {
+      color: #dcf3c7;
+      font-family: Georgia, serif;
+    }
+
+    .specimen {
+      display: inline-block;
+      padding: .4rem .6rem;
+      background: #e6e0bc;
+      color: #18372f;
+      font-family: monospace;
+      font-weight: 900;
+      transform: rotate(2deg);
+    }
+
+    /* =========================================
+       3. STYR DIN PLOG
+       ========================================= */
+
+    .plog {
+      background:
+        radial-gradient(circle at 75% 20%, #53615a, transparent 28%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, .2) 0 12px,
+          transparent 12px 80px
+        ),
+        #1b2924;
+    }
+
+    .plog::before {
+      content: "🦌";
+      position: absolute;
+      right: 5%;
+      top: 8%;
+      font-size: clamp(5rem, 18vw, 9rem);
+      opacity: .22;
+    }
+
+    .plog h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.2rem, 8vw, 4.8rem);
+      color: #eee9d7;
+    }
+
+    /* =========================================
+       4. FOOL'S FATE
+       ========================================= */
+
+    .fools-fate {
+      background:
+        radial-gradient(circle at 50% 30%, #874f98, transparent 35%),
+        radial-gradient(circle at 20% 20%, white 0 1px, transparent 2px),
+        radial-gradient(circle at 80% 65%, white 0 1px, transparent 2px),
+        #1a1033;
+      background-size: auto, 100px 100px, 140px 140px, auto;
+    }
+
+    .fools-fate::before {
+      content: "💔";
+      position: absolute;
+      right: 6%;
+      top: 9%;
+      font-size: clamp(5rem, 17vw, 9rem);
+      opacity: .35;
+      animation: heartbreak 4s ease-in-out infinite;
+    }
+
+    .fools-fate h2 {
+      color: #f3c9ff;
+      font-family: Georgia, serif;
+    }
+
+    .warning {
+      padding: .85rem 1rem;
+      border: 2px solid #ffdc77;
+      background: #2d203c;
+      border-radius: .5rem;
+    }
+
+    @keyframes heartbreak {
+      0%, 100% { transform: scale(1) rotate(-5deg); }
+      50% { transform: scale(1.1) rotate(5deg); }
+    }
+
+    /* =========================================
+       5. THE DEMON OF UNREST
+       ========================================= */
+
+    .demon {
+      background: #e6dcc7;
+      color: #231b19;
+    }
+
+    .demon::before {
+      content: "HISTORIA";
+      position: absolute;
+      right: -2rem;
+      top: 12%;
+      color: #7b2525;
+      opacity: .08;
+      font-family: Georgia, serif;
+      font-size: clamp(6rem, 20vw, 12rem);
+      font-weight: 900;
+      transform: rotate(-90deg);
+    }
+
+    .demon h2 {
+      font-family: Georgia, serif;
+      border-top: 5px solid #231b19;
+      border-bottom: 2px solid #231b19;
+      padding: .3rem 0;
+    }
+
+    .demon .real-talk {
+      background: rgba(255, 255, 255, .5);
+    }
+
+    .demon .card-nav a {
+      background: rgba(255, 255, 255, .4);
+    }
+
+    /* =========================================
+       6. TALVEN SOTURIT
+       ========================================= */
+
+    .talven {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .5) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 40%, rgba(255, 255, 255, .4) 0 2px, transparent 3px),
+        linear-gradient(160deg, #304b64, #142b40);
+      background-size: 90px 90px, 130px 130px, auto;
+    }
+
+    .talven h2 {
+      color: #e9f7ff;
+      letter-spacing: .03em;
+    }
+
+    /* =========================================
+       7. ARCANA IMPERII
+       ========================================= */
+
+    .arcana {
+      background:
+        radial-gradient(circle at 70% 30%, #b427be, transparent 25%),
+        radial-gradient(circle at 15% 80%, #166bb6, transparent 30%),
+        #0b0823;
+    }
+
+    .arcana::before {
+      content: "⚔️";
+      position: absolute;
+      right: 4%;
+      top: 12%;
+      font-size: clamp(6rem, 20vw, 12rem);
+      opacity: .25;
+      transform: rotate(30deg);
+      animation: space-drift 8s ease-in-out infinite;
+    }
+
+    .arcana h2 {
+      color: #74f6ed;
+      text-shadow: 3px 3px 0 #b127bc;
+    }
+
+    .terminal {
+      padding: .8rem 1rem;
+      border: 1px solid #70f5dd;
+      background: #07150f;
+      color: #83ffd9;
+      font-family: monospace;
+      line-height: 1.5;
+    }
+
+    @keyframes space-drift {
+      0%, 100% { transform: translateY(0) rotate(30deg); }
+      50% { transform: translateY(22px) rotate(35deg); }
+    }
+
+    /* =========================================
+       8. VI, DE DRUNKNADE
+       ========================================= */
+
+    .drunknade {
+      background:
+        repeating-linear-gradient(
+          15deg,
+          rgba(83, 55, 30, .06) 0 2px,
+          transparent 2px 45px
+        ),
+        #d8c296;
+      color: #2d251c;
+    }
+
+    .drunknade::before {
+      content: "⚓";
+      position: absolute;
+      right: 5%;
+      top: 8%;
+      font-size: clamp(6rem, 19vw, 10rem);
+      opacity: .18;
+    }
+
+    .drunknade h2 {
+      font-family: Georgia, serif;
+    }
+
+    .drunknade .real-talk,
+    .drunknade .card-nav a {
+      background: rgba(255, 255, 255, .35);
+    }
+
+    /* =========================================
+       9. TF:S HISTORIK
+       ========================================= */
+
+    .historik {
+      background:
+        radial-gradient(circle at 20% 15%, #f7d66c 0 3px, transparent 4px),
+        radial-gradient(circle at 80% 30%, #f7d66c 0 3px, transparent 4px),
+        radial-gradient(circle at 55% 75%, #fff0b0 0 2px, transparent 3px),
+        linear-gradient(140deg, #641d2d, #331024);
+      background-size: 90px 90px, 110px 110px, 75px 75px, auto;
+    }
+
+    .historik::before {
+      content: "✨";
+      position: absolute;
+      right: 5%;
+      top: 8%;
+      font-size: clamp(6rem, 18vw, 10rem);
+      opacity: .4;
+    }
+
+    .historik h2 {
+      color: #ffe179;
+      font-family: Georgia, serif;
+      text-shadow: 3px 3px 0 #8f3d21;
+    }
+
+    .historik .stamp {
+      color: #ffe179;
+    }
+
+    /* =========================================
+       SLUTKORT
+       ========================================= */
+
+    .end {
+      background: linear-gradient(145deg, #173c2d, #10231d);
+    }
+
+    .end h2 {
+      font-family: Georgia, serif;
+      color: #f7e6b7;
+    }
+
+    .end-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      margin-top: 2rem;
+    }
+
+    /* =========================================
+       TILLGÄNGLIGHET OCH MOBIL
+       ========================================= */
+
+    @media (max-width: 420px) {
+      .card {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .card h1,
+      .card h2 {
+        font-size: clamp(2.2rem, 10vw, 3.5rem);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+        scroll-snap-type: none;
+      }
+
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#forsta-boken">Hoppa till första boken</a>
+
+  <header class="topbar" id="toppen">
+    <div class="topbar-inner">
+      <a class="home-link" href="index.html">← Till startsidan</a>
+
+      <details>
+        <summary>Visa alla böcker</summary>
+        <ol class="book-index">
+          <li><a href="#the-wager">The Wager</a></li>
+          <li><a href="#de-levande">De levande (Elolliset)</a></li>
+          <li><a href="#styr-din-plog">Styr din plog över de dödas ben</a></li>
+          <li><a href="#fools-fate">Fool’s Fate</a></li>
+          <li><a href="#demon-of-unrest">The Demon of Unrest</a></li>
+          <li><a href="#talven-soturit">Talven soturit</a></li>
+          <li><a href="#arcana-imperii">Arcana Imperii-serien</a></li>
+          <li><a href="#vi-de-drunknade">Vi, de drunknade</a></li>
+          <li><a href="#livet-ar-harligt">TF:s 150-årshistorik</a></li>
+        </ol>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <!-- INTRO -->
+
+    <section class="card intro-card" aria-labelledby="intro-title">
+      <div class="card-content">
+        <p class="eyebrow">TF:s julkalender · 2026</p>
+        <h1 id="intro-title">KuratorTok</h1>
+
+        <p class="hook">
+          Nio boktips. En båträknare. Ett antal visuella beslut.
+        </p>
+
+        <p>
+          Min utmaning till dig: läs en bok under 2027.
+          Här är några jag tyckte om under 2026.
+        </p>
+
+        <p>
+          Svep eller scrolla vidare. Du kan också använda knapparna
+          eller boköversikten högst upp.
+        </p>
+
+        <nav class="card-nav" aria-label="Gå till boktipsen">
+          <a href="#the-wager" id="forsta-boken">Till första boken ↓</a>
+          <a href="klassisk.html">Jag vill hellre se den lugna listan</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 1. THE WAGER -->
+
+    <section class="card wager"
+             id="the-wager"
+             data-boat
+             aria-labelledby="wager-title">
+      <div class="card-content">
+        <p class="stamp">🚨 BÅT DETEKTERAD 🚨</p>
+
+        <p class="hook">
+          DET HÄR SKULLE BLI EN SJÖRESA.
+        </p>
+
+        <p>Det blev flera konkurrerande versioner av en sjöresa.</p>
+
+        <h2 id="wager-title">The Wager</h2>
+        <p class="author">David Grann</p>
+
+        <div class="real-talk">
+          <strong>Patu, på riktigt:</strong>
+          <p>
+            Skeppsbrott, myteri och två konkurrerande versioner av sanningen,
+            berättat som en thriller. Perfekt om du (som jag) gillar
+            Age of Sail / segelfartygens tid.
+          </p>
+        </div>
+
+        <div class="metrics">
+          <span>SEGELFARTYG: ★★★★★</span>
+          <span>SAMARBETE: ★☆☆☆☆</span>
+          <span>KURATORN NÄR NÅGON SÄGER AGE OF SAIL: 👁️👄👁️</span>
+        </div>
+
+        <nav class="card-nav" aria-label="Navigera från The Wager">
+          <a href="#de-levande">Vidare, matros ↓</a>
+          <a href="#toppen">Boköversikt ↑</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 2. DE LEVANDE -->
+
+    <section class="card levande"
+             id="de-levande"
+             data-boat
+             aria-labelledby="levande-title">
+      <div class="card-content">
+        <p class="specimen">EXPEDITION NR 002 · BÅT IGEN</p>
+
+        <p class="hook">
+          VETENSKAPEN VILL VETA.
+        </p>
+
+        <p>
+          Människan ger sig ut i naturen för att undersöka den.
+          Naturen hade inte nödvändigtvis bett om det.
+        </p>
+
+        <h2 id="levande-title">De levande</h2>
+        <p class="author">Elolliset · Iida Turpeinen</p>
+
+        <div class="real-talk">
+          <strong>Patu, på riktigt:</strong>
+          <p>
+            Tankeväckande roman om vetenskaplig nyfikenhet och människans
+            inflytande på naturen. Vacker, aningen vemodig. Läst på finska.
+          </p>
+        </div>
+
+        <p class="small-note">
+          🔬 Vetenskaplig nyfikenhet<br>
+          🌊 Resor till havs<br>
+          🚢 Båträknaren har upptäckt ett mönster.
+        </p>
+
+        <nav class="card-nav" aria-label="Navigera från De levande">
+          <a href="#the-wager">↑ Föregående</a>
+          <a href="#styr-din-plog">Nästa ↓</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 3. STYR DIN PLOG -->
+
+    <section class="card plog"
+             id="styr-din-plog"
+             aria-labelledby="plog-title">
+      <div class="card-content">
+        <p class="eyebrow">🌲 Mörk skog · mörk humor 🌲</p>
+
+        <p class="hook">
+          ARG ÄLDRE DAM.<br>
+          STARKA ÅSIKTER.<br>
+          EVENTUELLT HÄXENERGI.
+        </p>
+
+        <p>Kuratorn delar ut bonuspoäng.</p>
+
+        <h2 id="plog-title">Styr din plog över de dödas ben</h2>
+        <p class="author">Olga Tokarczuk</p>
+
+        <div class="real-talk">
+          <strong>Patu, på riktigt:</strong>
+          <p>
+            Egensinnig och aningen mörk roman om djur och rättvisa.
+            Den är inte lättsam, eller ens ”lätt”, men har (mörk) humor
+            så det räcker.
+          </p>
+        </div>
+
+        <p>
+          🦌 Djuren har kuratorns uppmärksamhet.<br>
+          🧙 Huvudkaraktären har den också.
+        </p>
+
+        <nav class="card-nav" aria-label="Navigera från Styr din plog">
+          <a href="#de-levande">↑ Föregående</a>
+          <a href="#fools-fate">Nästa ↓</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 4. FOOL'S FATE -->
+
+    <section class="card fools-fate"
+             id="fools-fate"
+             aria-labelledby="fools-title">
+      <div class="card-content">
+        <p class="hook">DEN HÄR BOKEN FÖRSTÖRDE MIG.</p>
+
+        <p>
+          ⭐⭐⭐⭐⭐<br>
+          rekommenderar varmt
+        </p>
+
+        <h2 id="fools-title">Fool’s Fate</h2>
+        <p class="author">Robin Hobb</p>
+
+        <div class="real-talk">
+          <strong>Patu, på riktigt:</strong>
+          <p>
+            Karaktärsdriven fantasy om lojalitet, makt och vänskap, och så bra.
+          </p>
+        </div>
+
+        <p class="warning">
+          <strong>⚠️ BÖRJA INTE HÄR.</strong><br>
+          Det här är tredje boken i Tawny Man-trilogin. Börja med
+          <em>Assassin’s Apprentice</em>, första boken i första trilogin.
+          Annars missar du alltför mycket.
+        </p>
+
+        <p><strong>EMOTIONELL SKADA:</strong> ja, främst sorg. På ett bra sätt.</p>
+
+        <nav class="card-nav" aria-label="Navigera från Fool’s Fate">
+          <a href="#styr-din-plog">↑ Föregående</a>
+          <a href="#demon-of-unrest">Vidare när du har återhämtat dig ↓</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 5. THE DEMON OF UNREST -->
+
+    <section class="card demon"
+             id="demon-of-unrest"
+             aria-labelledby="demon-title">
+      <div class="card-content">
+        <p class="eyebrow">Historisk berättelse</p>
+
+        <p class="hook">
+          HISTORIEN BLIR INTE MER LÄTTSAM FÖR ATT DEN BERÄTTAS BRA.
+        </p>
+
+        <h2 id="demon-title">The Demon of Unrest</h2>
+        <p class="author">Erik Larson</p>
+
+        <div class="real-talk">
+          <strong>Patu, på riktigt:</strong>
+          <p>
+            Medryckande berättelse om upptakten till det amerikanska
+            inbördeskriget, skriven nästan som en roman. Inte det lättaste
+            stoffet; boken går rakt in i slaveriets mörkaste sidor.
+          </p>
+        </div>
+
+        <nav class="card-nav" aria-label="Navigera från The Demon of Unrest">
+          <a href="#fools-fate">↑ Föregående</a>
+          <a href="#talven-soturit">Till hedersomnämnandena ↓</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 6. TALVEN SOTURIT -->
+
+    <section class="card talven"
+             id="talven-soturit"
+             aria-labelledby="talven-title">
+      <div class="card-content">
+        <p class="stamp">❄️ HEDERSOMNÄMNANDE ❄️</p>
+
+        <p class="hook">
+          EN FRANSK FÖRFATTARE.<br>
+          VINTERKRIGET.<br>
+          FINSKA DIALEKTER.
+        </p>
+
+        <h2 id="talven-title">Talven soturit</h2>
+        <p class="author">Olivier Norek</p>
+
+        <div class="real-talk">
+          <strong>Patu, på riktigt:</strong>
+          <p>
+            Om Vinterkriget och Simo Häyhä, skriven av en fransman och
+            översatt till finska, inklusive regionala dialekter.
+            Finns inte på svenska, men värd att läsa för det annorlunda,
+            engagerande perspektivet.
+          </p>
+        </div>
+
+        <p>🇫🇷 → 🇫🇮<br><strong>KURATORNS SPRÅKRADAR:</strong> aktiverad</p>
+
+        <nav class="card-nav" aria-label="Navigera från Talven soturit">
+          <a href="#demon-of-unrest">↑ Föregående</a>
+          <a href="#arcana-imperii">Nästa ↓</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 7. ARCANA IMPERII -->
+
+    <section class="card arcana"
+             id="arcana-imperii"
+             data-boat
+             aria-labelledby="arcana-title">
+      <div class="card-content">
+        <p class="stamp">🚨 HEDERSOMNÄMNANDE 🚨</p>
+
+        <p class="hook">
+          HJÄRNAN: slut efter terminen<br>
+          RYMDSKEPPET: ett kilometerlångt svärd
+        </p>
+
+        <p>Ibland behöver litteratur inte vara svårare än så.</p>
+
+        <h2 id="arcana-title">Arcana Imperii</h2>
+        <p class="author">Miles Cameron</p>
+
+        <div class="real-talk">
+          <strong>Patu, på riktigt:</strong>
+          <p>
+            Lättsam rymdopera med hög underhållningsfaktor och låg
+            allvarsfaktor. Serien består av Artifact Space, Deep Black
+            och Whalesong; den fjärde delen är ännu inte utkommen.
+            Perfekt när hjärnan behöver vila: tänk dig kilometerlånga
+            rymdskepp formade som enorma svärd, lol.
+          </p>
+        </div>
+
+        <div class="terminal">
+          RYMD­SKEPP DETEKTERAT<br>
+          ÄR DET EN BÅT?<br>
+          ...<br>
+          JA.
+        </div>
+
+        <nav class="card-nav" aria-label="Navigera från Arcana Imperii">
+          <a href="#talven-soturit">↑ Föregående</a>
+          <a href="#vi-de-drunknade">Nästa ↓</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 8. VI, DE DRUNKNADE -->
+
+    <section class="card drunknade"
+             id="vi-de-drunknade"
+             data-boat
+             aria-labelledby="drunknade-title">
+      <div class="card-content">
+        <p class="stamp">⚓ HEDERSOMNÄMNANDE ⚓</p>
+
+        <p class="hook">ÄNNU EN BOK OM SJÖMÄN.</p>
+
+        <p>Kuratorn vill understryka att urvalet är brett.</p>
+
+        <h2 id="drunknade-title">Vi, de drunknade</h2>
+        <p class="author">Carsten Jensen</p>
+
+        <div class="real-talk">
+          <strong>Patu, på riktigt:</strong>
+          <p>
+            Historien om sjömännen (och på gott och ont främst männen)
+            i den danska hamnstaden Marstal, från segelfartygens tid fram
+            till andra världskriget. Lång och långsam, och lite egen.
+          </p>
+        </div>
+
+        <p>
+          🐢 Ta god tid på dig.<br>
+          🚢 Båträknaren är inte längre förvånad.
+        </p>
+
+        <nav class="card-nav" aria-label="Navigera från Vi, de drunknade">
+          <a href="#arcana-imperii">↑ Föregående</a>
+          <a href="#livet-ar-harligt">Nästa ↓</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 9. TF:S HISTORIK -->
+
+    <section class="card historik"
+             id="livet-ar-harligt"
+             aria-labelledby="historik-title">
+      <div class="card-content">
+        <p class="stamp">✨ EVIG LÄSREKOMMENDATION ✨</p>
+
+        <p class="hook">LEGENDARY DROP</p>
+
+        <h2 id="historik-title">Livet är härligt!</h2>
+        <p class="author">TF:s 150-årshistorik</p>
+
+        <div class="real-talk">
+          <strong>Patu, på riktigt:</strong>
+          <p>
+            Lär känna idéerna, drivkrafterna och människorna genom TF:s
+            första 150 år, samt hur universitetet och samhället påverkat TF
+            - och vice versa! Jag satt med i historikens styrgrupp (HisS)
+            i fyra år, så jag är partisk, men boken är mer än en jubileumsbok.
+          </p>
+        </div>
+
+        <p>
+          📋 <strong>TRANSPARENSRAPPORT</strong><br>
+          <s>OBEROENDE REKOMMENDATION</s><br>
+          Kuratorn satt i styrgruppen. Detta har noterats.
+        </p>
+
+        <div class="metrics">
+          <span>BIAS: ██████████</span>
+          <span>TF-LORE: ██████████</span>
+        </div>
+
+        <nav class="card-nav" aria-label="Navigera från TF:s historik">
+          <a href="#vi-de-drunknade">↑ Föregående</a>
+          <a href="#slut">Vidare ↓</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- SLUT -->
+
+    <section class="card end"
+             id="slut"
+             aria-labelledby="slut-title">
+      <div class="card-content">
+        <p class="eyebrow">Slut på boktipsen</p>
+        <h2 id="slut-title">Det var böckerna.</h2>
+
+        <p>
+          Välj någon som verkar intressant och läs den under 2027.
+        </p>
+
+        <p>
+          Har du läst någon av dem? Har du ett tips åt mig?
+          Ryck mig i ärmen eller skriv på Telegram, <strong>@TFkurator</strong>.
+        </p>
+
+        <p>God jul och glad läsning!<br><strong>– Patu</strong></p>
+
+        <div class="end-links">
+          <a href="#toppen">Tillbaka till början ↑</a>
+          <a href="klassisk.html">Visa den klassiska listan</a>
+          <a href="index.html">Till startsidan</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="boat-counter" id="boat-counter" hidden>
+    🚢 Båtböcker sedda: <span id="boat-count">0</span>
+  </div>
+
+  <script>
+    /*
+      Räknar unika kort med data-boat under det aktuella besöket.
+      Samma kort räknas inte igen om man går tillbaka.
+
+      Räknaren sparas inte i webbläsaren och skickar ingen data någonstans.
+    */
+    (() => {
+      const counter = document.getElementById("boat-counter");
+      const count = document.getElementById("boat-count");
+      const boatCards = document.querySelectorAll("[data-boat]");
+
+      if (!counter || !count || !("IntersectionObserver" in window)) {
+        return;
+      }
+
+      const seen = new Set();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting || seen.has(entry.target.id)) {
+              return;
+            }
+
+            seen.add(entry.target.id);
+            count.textContent = String(seen.size);
+            counter.hidden = false;
+
+            observer.unobserve(entry.target);
+          });
+        },
+        {
+          /*
+            Kortet räknas när det når mitten av skärmen.
+            Det fungerar även om ett kort är högre än skärmen.
+          */
+          rootMargin: "-25% 0px -25% 0px",
+          threshold: 0
+        }
+      );
+
+      boatCards.forEach((card) => observer.observe(card));
+    })();
+  </script>
+</body>
+</html>
